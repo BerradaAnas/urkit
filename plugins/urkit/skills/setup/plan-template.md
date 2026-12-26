@@ -1,6 +1,6 @@
 # AI dev kit plan: <project name>
 
-Date: <YYYY-MM-DD> · Made with urKit 0.2.0
+Date: <YYYY-MM-DD> · Made with urKit 0.2.1
 
 ## In plain words
 - Claude will know: <the project, its commands, your n rules>

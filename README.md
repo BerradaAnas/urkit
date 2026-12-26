@@ -1,7 +1,7 @@
 # urKit
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
-![version](https://img.shields.io/badge/version-0.2.0-blue)
+![version](https://img.shields.io/badge/version-0.2.1-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 Set up any project for Claude Code in one command. urKit looks at your code,
