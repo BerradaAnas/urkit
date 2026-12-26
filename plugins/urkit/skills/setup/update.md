@@ -4,6 +4,10 @@ Use this when `.claude/urkit-plan.md` exists. It replaces phases 1 to 3.
 Phases 4 and 5 then run on the approved changes only. Read only until the
 developer approves.
 
+Words after the command are the developer's request for this run, such as
+"add a hook" or "give me a report". Answer that request; don't treat it as a
+description of the project.
+
 ## 1. Compare the kit with its plan
 
 For each file in the plan's Files table, find its state. Get all checksums
@@ -34,9 +38,24 @@ Do the Phase 1 look again, then check:
 - new parts of the project (framework, database, folders, secret files) the
   kit doesn't cover.
 
-## 3. Report, then ask
+## 3. Compare the kit with this version of urKit
 
-Show both results in this form:
+If the plan's "Made with urKit" version is older than the one in
+[plan-template.md](plan-template.md), the kit can gain from the new version
+even when the project hasn't changed. Suggest what applies:
+
+- **Hooks:** read each kit hook next to the current template of its kind in
+  [templates/hooks/](templates/hooks/). Compare what they do, not their
+  wording. If the template handles something the kit's hook doesn't (for
+  example, `lint-on-edit.sh` tells Claude about errors the linter can't fix,
+  where an older hook hides them), suggest it, adapted to the tools and file
+  types the kit's hook already uses.
+- **Plan and history:** checksums in the plan, and
+  `.claude/urkit-history.md`, if they are missing.
+
+## 4. Report, then ask
+
+Show the results in this form:
 
 ```
 Kit files
@@ -44,13 +63,36 @@ Kit files
 
 Project changes that affect the kit
 - <what changed> → <file and change it suggests>
+
+New in urKit <version>
+- <what the kit does today> → <what it would do, and why that helps>
 ```
 
-Then ask what else the developer wants to change, plus only the questions the
-code can't answer. If nothing needs changing and there are no hand edits to
-record, say so and stop: no plan, no writes.
+If the developer asked for a report, or asks what the kit is worth, start with
+this value report instead, then the lists above:
 
-## 4. Plan only the differences
+```
+# What the kit does for <project>
+
+**In short:** <two sentences: what the kit changes about how Claude works here,
+and what it leaves to the developer>
+
+| Part of the kit | What it does for you | Without it | Works today? |
+| --- | --- | --- | --- |
+| <file or rule> | <plain words> | <what could happen here, with file:line or the command as evidence> | <yes, how you checked; or no, and what is missing> |
+
+**Not worth much:** <parts that repeat what the project already had>
+**Could do more:** <the suggestions below, one line each>
+```
+
+Every row needs evidence from this project. Don't estimate time saved or give
+scores. A report alone writes nothing.
+
+Then ask what else the developer wants to change, plus only the questions the
+code can't answer. If all three comparisons found nothing and there are no hand
+edits to record, say so and stop: no plan, no writes.
+
+## 5. Plan only the differences
 
 Use [plan-template.md](plan-template.md) for the files that change. Name the
 other kit files on one line, "Not changed: ...", without their content.

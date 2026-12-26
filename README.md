@@ -46,7 +46,9 @@ codebase the first read takes longer and uses more tokens.
 ### Update the kit
 
 Run `/urkit:setup` again when your project changes. It compares the kit with
-your code, keeps the edits you made by hand, and proposes only what's new.
+your code, keeps the edits you made by hand, and proposes only what's new,
+including improvements from newer versions of urKit. To see what the kit does
+for you, without changing anything, run `/urkit:setup give me a report`.
 
 ## What you get
 
