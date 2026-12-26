@@ -1,7 +1,7 @@
 # urKit
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.2.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 Set up any project for Claude Code in one command. urKit looks at your code,
@@ -35,7 +35,18 @@ The description after the command is optional. Then:
 4. **You approve:** nothing is written until you say yes.
 5. **Build and check:** it writes the kit and checks that it works.
 
-Run `/urkit:setup` again later to update the kit.
+### Already have a project?
+
+Run the same command. urKit reads your codebase and the AI files you already
+have, then shows a report of what it would add, with evidence from your code,
+next to the plan. It proposes changes to your AI files as diffs you can accept
+or refuse one by one, and never touches your application code. On a large
+codebase the first read takes longer and uses more tokens.
+
+### Update the kit
+
+Run `/urkit:setup` again when your project changes. It compares the kit with
+your code, keeps the edits you made by hand, and proposes only what's new.
 
 ## What you get
 
@@ -44,6 +55,8 @@ Run `/urkit:setup` again later to update the kit.
 - `.claude/skills/` for jobs you repeat
 - permissions and hooks in `.claude/settings.json`
 - `.mcp.json`, only if you ask for MCP servers
+- `.claude/urkit-history.md`: what changed in the kit each time you ran urKit,
+  including your own edits, and why
 
 It never overwrites your files, keeps the kit small, and uses Claude Code's
 own features (`/init`, official plugins, `/doctor prompt-audit`) before

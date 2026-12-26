@@ -5,8 +5,9 @@ Offer concrete options from what you found, plus "Other".
 
 ## Round 1: the project
 
-1. **What are you building?** One sentence: what it does and for whom.
-   (Skip if the developer passed a description.)
+1. **What are you building, and for whom?** Ask this first, alone, in plain
+   text with no options. (Skip if the developer passed a description or the
+   code or README shows it.)
 2. **Stack:** confirm what you detected, or ask for an empty folder.
    Options from the manifests you found.
 3. **Stage:** brand new, early, or a mature codebase with existing conventions?

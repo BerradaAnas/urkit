@@ -17,6 +17,8 @@ Notes for working on the plugin itself. For using it, see the
 │           └── setup/
 │               ├── SKILL.md      # the skill: look, interview, plan, build, check
 │               ├── interview.md  # question bank and answer-to-file mapping
+│               ├── adopt.md      # existing code: full read, value report, diffs to AI files
+│               ├── update.md     # update mode: compare, then plan only the differences
 │               ├── plan-template.md
 │               ├── checklist.md  # final checks
 │               └── templates/    # CLAUDE.md, AGENTS.md, rule, skill,
@@ -58,13 +60,14 @@ From the folder that holds this README:
 
 ### What to test
 
-Run it on three projects and check each item:
+Run it on four projects and check each item:
 
 | Test project | Check that it |
 | --- | --- |
 | Empty folder | asks what you're building first, and writes nothing before you approve |
 | Small repo with no AI config | finds the real test and lint commands, runs `/init`, stays under the size budget |
-| Repo that already has a CLAUDE.md | proposes additions only and never overwrites your file |
+| Repo with code and a partly wrong CLAUDE.md | shows the value report with evidence, corrects only the wrong lines as a diff, and keeps the rest word for word |
+| Repo with a urKit kit, a hand-edited CLAUDE.md and new code | names your edits and keeps them, proposes only what changed, and adds a history entry without touching older ones |
 
 In each one, after the build: `/memory`, `/context`, `/hooks` and
 `/permissions` show the new kit, and the hook scripts run.
@@ -72,7 +75,8 @@ In each one, after the build: `/memory`, `/context`, `/hooks` and
 ## Releasing
 
 Raise `version` in `plugins/urkit/.claude-plugin/plugin.json` for each
-release, so users get the update.
+release, so users get the update. Change it in the README badge and in
+`plan-template.md` too.
 
 ## Renaming
 
@@ -86,8 +90,9 @@ To rename it again, change the plugin `name` in `plugin.json`, the entry
 
 ## Roadmap
 
-- **v0.1 (MVP):** this version.
-- **v2:** improve what the MVP builds, using real test runs; update mode from
-  `.claude/urkit-plan.md`; evals for the skill; optional stack packs such as
+- **v0.1 (MVP):** interview, plan, build, check.
+- **v0.2:** this version. Fixes from real test runs; update mode from
+  `.claude/urkit-plan.md`.
+- **Next:** evals for the skill, then optional stack packs such as
   Salesforce (Apex, LWC, `sf` CLI).
 - **Later:** other AI tools such as Gemini, through `AGENTS.md`.

@@ -47,7 +47,27 @@ for payload in "$(input /project/missing.ts)" '{}' 'not json'; do
 done
 input /project/src/app.ts | PATH="$nojq" bash "$HOOKS/format-on-edit.sh" 2>/dev/null
 check "format exits 0 when jq is missing" 0 $?
-rm -rf "$nojq"
+
+# lint-on-edit.sh: exit 2 tells Claude about errors, 1 tells the developer the
+# linter is broken, 0 otherwise. A fake eslint exits with $FAKE_CODE.
+proj=$(mktemp -d); touch "$proj/app.js" "$proj/notes.md"
+lint() { input "$proj/$1" | CLAUDE_PROJECT_DIR="$proj" FAKE_CODE="${2:-0}" bash "$HOOKS/lint-on-edit.sh" 2>&1; }
+lint app.js 1 >/dev/null; check "lint exits 0 when eslint is missing" 0 $?
+mkdir -p "$proj/node_modules/.bin"
+printf '#!/usr/bin/env bash\necho "ran $*"\nexit "$FAKE_CODE"\n' > "$proj/node_modules/.bin/eslint"
+chmod +x "$proj/node_modules/.bin/eslint"
+lint app.js 0 >/dev/null; check "lint exits 0 on a clean file" 0 $?
+msg=$(lint app.js 1); check "lint exits 2 when errors are left" 2 $?
+case "$msg" in *"ran --fix $proj/app.js"*) echo "ok    lint passes the errors on" ;;
+  *) echo "FAIL  lint passes the errors on (got: $msg)"; fails=$((fails + 1)) ;; esac
+lint app.js 2 >/dev/null; check "lint exits 1 when the linter breaks" 1 $?
+lint notes.md 1 >/dev/null; check "lint ignores other files" 0 $?
+lint missing.js 1 >/dev/null; check "lint ignores a missing file" 0 $?
+echo 'not json' | bash "$HOOKS/lint-on-edit.sh" 2>/dev/null
+check "lint exits 0 for unreadable input" 0 $?
+input "$proj/app.js" | PATH="$nojq" bash "$HOOKS/lint-on-edit.sh" 2>/dev/null
+check "lint exits 0 when jq is missing" 0 $?
+rm -rf "$nojq" "$proj"
 
 # JSON templates parse
 for f in "$HOOKS"/../*.json; do
