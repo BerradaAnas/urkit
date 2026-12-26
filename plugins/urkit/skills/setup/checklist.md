@@ -29,12 +29,10 @@ developer's OK for anything beyond the approved plan.
 6. **Skills:** each `SKILL.md` has `name` and `description` frontmatter on
    line 1, and side-effect skills have `disable-model-invocation: true`.
 7. **No secrets** anywhere in the kit. `.env` reads are denied.
-8. **Prompt audit:** run `/doctor prompt-audit` (Skill tool) and apply
-   fixes the developer agrees to. Needs Claude Code 2.1.283 or later. If the
-   Skill tool can't run it, do this short audit and put the command in the
-   report for the developer to run: no two instructions conflict or repeat
-   each other, each one is specific enough to check, and none states
-   something the code already makes obvious.
+8. **Prompt audit, for the developer:** ask them to run
+   `/doctor prompt-audit` (Claude Code 2.1.283 or later). Claude can't start
+   it; don't call it through the Skill tool or imitate it. Fixes it makes
+   later show up as edits on the next update run, which is fine.
 9. **Checksums:** when every file is final, run `git hash-object <file>` for
    each kit file except the plan and the history, and put the first 12 characters in the
    Checksum column of `.claude/urkit-plan.md`. For a file that existed

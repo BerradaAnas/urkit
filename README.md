@@ -59,8 +59,8 @@ your code, keeps the edits you made by hand, and proposes only what's new.
   including your own edits, and why
 
 It never overwrites your files, keeps the kit small, and uses Claude Code's
-own features (`/init`, official plugins, `/doctor prompt-audit`) before
-writing anything of its own.
+own features (`/init`, official plugins) before writing anything of its own. At
+the end it asks you to run `/doctor prompt-audit`, which checks the result.
 
 ## Requirements
 

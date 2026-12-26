@@ -26,7 +26,8 @@ The developer's own description of the project, if they gave one: $ARGUMENTS
    - The `skill-creator` plugin writes and tests skills, when it is installed.
    - Official plugins (code intelligence for a language, security guidance)
      are better than hand-written copies. Recommend them; don't rebuild them.
-   - `/doctor prompt-audit` checks instruction files at the end.
+   - `/doctor prompt-audit` checks instruction files at the end. Only the
+     developer can start it.
    Features change between versions. If a command or skill isn't available,
    say so in one line and fall back to writing the file yourself.
 2. **The approved plan is the contract.** Phases 1 to 3 only read. The first
@@ -184,10 +185,11 @@ Follow [checklist.md](checklist.md). In short:
 2. Parse every JSON file you wrote (`jq . <file>`), and check that no hook
    `command` in `.claude/settings.json` holds an absolute path.
 3. Run each hook script on a real file and confirm it does its job.
-4. Audit the instruction files: `/doctor prompt-audit` through the Skill tool,
-   or the short audit in the checklist if it isn't available.
-5. Record each kit file's checksum in `.claude/urkit-plan.md`, last.
-6. Report in under 15 lines:
+4. Record each kit file's checksum in `.claude/urkit-plan.md`, last.
+5. Report in under 15 lines:
+   - first, ask the developer to run `/doctor prompt-audit`, which checks the
+     instruction files. Claude can't start it, so don't call it through the
+     Skill tool or imitate it,
    - files created or changed,
    - anything in the kit that doesn't work yet, and what makes it work,
    - what to commit (everything except `CLAUDE.local.md` and `settings.local.json`),
