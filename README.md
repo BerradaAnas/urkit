@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="plugins/urkit/.claude-plugin/icon.png" alt="urKit" width="120">
+</p>
+
 # urKit
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
@@ -13,6 +17,14 @@ your project once you approve it.
 </p>
 
 ## Install
+
+In Claude Code, run:
+
+```
+/plugin install urkit --marketplace BerradaAnas/urkit
+```
+
+Or from a terminal:
 
 ```bash
 claude plugin marketplace add BerradaAnas/urkit

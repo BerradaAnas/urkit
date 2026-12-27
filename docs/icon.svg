@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22304f"/>
+      <stop offset="1" stop-color="#0e1424"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <!-- kit brackets -->
+  <path d="M300 262 H220 a40 40 0 0 0 -40 40 V722 a40 40 0 0 0 40 40 H300" fill="none" stroke="#e8edf5" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <path d="M724 262 H804 a40 40 0 0 1 40 40 V722 a40 40 0 0 1 -40 40 H724" fill="none" stroke="#e8edf5" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+  <!-- ur monogram -->
+  <text x="488" y="640" text-anchor="middle" font-family="-apple-system, 'SF Pro Rounded', 'Helvetica Neue', Arial, sans-serif" font-size="360" font-weight="800" letter-spacing="-12" fill="#ffffff">ur</text>
+  <!-- cursor block -->
+  <rect x="664" y="560" width="72" height="84" rx="10" fill="#f0a35e"/>
+</svg>

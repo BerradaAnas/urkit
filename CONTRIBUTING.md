@@ -12,7 +12,8 @@ Notes for working on the plugin itself. For using it, see the
 ├── plugins/
 │   └── urkit/
 │       ├── .claude-plugin/
-│       │   └── plugin.json       # plugin manifest
+│       │   ├── plugin.json       # plugin manifest
+│       │   └── icon.png          # plugin icon, 1024 px (made from docs/icon.svg)
 │       └── skills/
 │           └── setup/
 │               ├── SKILL.md      # the skill: look, interview, plan, build, check
@@ -24,7 +25,10 @@ Notes for working on the plugin itself. For using it, see the
 │               └── templates/    # CLAUDE.md, AGENTS.md, rule, skill,
 │                                 # settings.json, mcp.json, hook scripts
 ├── docs/
-│   └── hero.svg                  # README image
+│   ├── hero.svg                  # README image
+│   └── icon.svg                  # source of the plugin icon
+├── .github/workflows/check.yml   # CI: JSON, hook syntax, hook tests
+├── CHANGELOG.md
 ├── CLAUDE.md                     # instructions for Claude when working on this repo
 ├── CONTRIBUTING.md
 ├── tests/
@@ -74,8 +78,13 @@ In each one, after the build: `/memory`, `/context`, `/hooks` and
 
 ## Releasing
 
-Raise `version` in `plugins/urkit/.claude-plugin/plugin.json` for each
-release, so users get the update. Change it in the README badge and in
+Raise `version` in `plugins/urkit/.claude-plugin/plugin.json`, the README
+badge and `plan-template.md` for each release, so users get the update, and
+add an entry to CHANGELOG.md.
+
+To change the icon, edit `docs/icon.svg` and export a square PNG of 512 to
+2048 px to `plugins/urkit/.claude-plugin/icon.png`. On macOS:
+`qlmanage -t -s 1024 -o /tmp docs/icon.svg`, then copy `/tmp/icon.svg.png`. Change it in the README badge and in
 `plan-template.md` too.
 
 ## Renaming
