@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugins/urkit/.claude-plugin/icon.png" alt="urKit" width="120">
+  <img src="plugins/urkit/.claude-plugin/icon.png" alt="urKit" width="200">
 </p>
 
 # urKit
