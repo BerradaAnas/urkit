@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugins/urkit/.claude-plugin/icon.png" alt="urKit" width="200">
+  <img src="docs/logo.png" alt="urKit" width="200">
 </p>
 
 # urKit
@@ -13,7 +13,7 @@ asks you a few questions, shows you a plan, and builds a small AI dev kit for
 your project once you approve it.
 
 <p align="center">
-  <img src="docs/hero.svg" alt="Install urKit with one command, run /urkit:setup, read the plan in plain words, approve it, and get CLAUDE.md, rules, skills and settings" width="880">
+  <img src="docs/how-it-works.svg" alt="Install urKit with one command, run /urkit:setup, read the plan in plain words, approve it, and get CLAUDE.md, rules, skills and settings" width="880">
 </p>
 
 ## Install

@@ -25,7 +25,8 @@ Notes for working on the plugin itself. For using it, see the
 │               └── templates/    # CLAUDE.md, AGENTS.md, rule, skill,
 │                                 # settings.json, mcp.json, hook scripts
 ├── docs/
-│   └── hero.svg                  # README image
+│   ├── how-it-works.svg          # README terminal picture
+│   └── logo.png                  # README logo, a 400 px copy of icon.png
 ├── .github/workflows/check.yml   # CI: JSON, hook syntax, hook tests
 ├── CHANGELOG.md
 ├── CLAUDE.md                     # instructions for Claude when working on this repo
@@ -82,7 +83,9 @@ badge and `plan-template.md` for each release, so users get the update, and
 add an entry to CHANGELOG.md.
 
 To change the icon, replace `plugins/urkit/.claude-plugin/icon.png` with a
-square PNG of 512 to 2048 px, under 2 MB, with a transparent background.
+square PNG of 512 to 2048 px, under 2 MB, with a transparent background, and
+update the smaller README copy, `docs/logo.png`. When you change a README
+image, give it a new file name: browsers can keep showing the old one.
 
 ## Renaming
 
