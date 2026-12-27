@@ -13,7 +13,7 @@ asks you a few questions, shows you a plan, and builds a small AI dev kit for
 your project once you approve it.
 
 <p align="center">
-  <img src="docs/hero.svg" alt="Install the plugin, run /urkit:setup, approve the plan, and get CLAUDE.md, rules, skills and settings" width="880">
+  <img src="docs/hero.svg" alt="Install urKit with one command, run /urkit:setup, read the plan in plain words, approve it, and get CLAUDE.md, rules, skills and settings" width="880">
 </p>
 
 ## Install

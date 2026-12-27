@@ -1,68 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="Installing the urKit plugin in Claude Code and running /urkit:setup">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="692" viewBox="0 0 880 692" role="img" aria-label="Illustration of a Claude Code session: install urKit with one command, run /urkit:setup, read the plan in plain words, approve it, and get the kit">
   <style>
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .prompt { fill: #7d8590; }
-    .cmd { fill: #e6edf3; }
-    .ok { fill: #3fb950; }
-    .slash { fill: #d97757; }
-    .dim { fill: #7d8590; }
-    .file { fill: #e6edf3; }
-    .step { fill: #e6edf3; font-size: 13px; font-weight: 600; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; }
+    .c { fill: #e6edf3; } .d { fill: #8b949e; } .g { fill: #3fb950; } .b { fill: #58a6ff; } .y { fill: #f0b429; }
+    .w { font-weight: 600; }
   </style>
-
-  <!-- window -->
-  <rect x="0.5" y="0.5" width="879" height="499" rx="12" fill="#0d1117" stroke="#30363d"/>
-  <path d="M12.5 0.5h855a12 12 0 0 1 12 12v23.5h-879v-23.5a12 12 0 0 1 12-12z" fill="#161b22"/>
-  <line x1="0.5" y1="36" x2="879.5" y2="36" stroke="#30363d"/>
-  <circle cx="22" cy="18" r="6" fill="#ff5f57"/>
-  <circle cx="42" cy="18" r="6" fill="#febc2e"/>
-  <circle cx="62" cy="18" r="6" fill="#28c840"/>
-  <text x="440" y="23" text-anchor="middle" class="sans dim" font-size="12">~/projects/expense-api — claude</text>
-
-  <!-- install -->
-  <text x="28" y="72" class="mono"><tspan class="prompt">$ </tspan><tspan class="cmd">claude plugin marketplace add BerradaAnas/urkit</tspan></text>
-  <text x="28" y="96" class="mono ok">✔ marketplace added: urkit-marketplace</text>
-  <text x="28" y="128" class="mono"><tspan class="prompt">$ </tspan><tspan class="cmd">claude plugin install urkit@urkit-marketplace</tspan></text>
-  <text x="28" y="152" class="mono ok">✔ plugin installed: urkit</text>
-
-  <!-- run -->
-  <text x="28" y="196" class="mono"><tspan class="prompt">&gt; </tspan><tspan class="slash">/urkit:setup</tspan><tspan class="cmd"> a small Node API for tracking expenses</tspan></text>
-
-  <!-- phases -->
-  <g class="sans">
-    <rect x="28"  y="222" width="104" height="34" rx="17" fill="#21262d" stroke="#30363d"/>
-    <text x="80"  y="244" text-anchor="middle" class="step">1 Look</text>
-    <text x="141" y="244" text-anchor="middle" class="dim">→</text>
-    <rect x="150" y="222" width="116" height="34" rx="17" fill="#21262d" stroke="#30363d"/>
-    <text x="208" y="244" text-anchor="middle" class="step">2 Interview</text>
-    <text x="275" y="244" text-anchor="middle" class="dim">→</text>
-    <rect x="284" y="222" width="96" height="34" rx="17" fill="#21262d" stroke="#30363d"/>
-    <text x="332" y="244" text-anchor="middle" class="step">3 Plan</text>
-    <text x="389" y="244" text-anchor="middle" class="dim">→</text>
-    <rect x="398" y="222" width="124" height="34" rx="17" fill="#3b2219" stroke="#d97757"/>
-    <text x="460" y="244" text-anchor="middle" class="step">✋ You approve</text>
-    <text x="531" y="244" text-anchor="middle" class="dim">→</text>
-    <rect x="540" y="222" width="96" height="34" rx="17" fill="#21262d" stroke="#30363d"/>
-    <text x="588" y="244" text-anchor="middle" class="step">4 Build</text>
-    <text x="645" y="244" text-anchor="middle" class="dim">→</text>
-    <rect x="654" y="222" width="96" height="34" rx="17" fill="#21262d" stroke="#30363d"/>
-    <text x="702" y="244" text-anchor="middle" class="step">5 Check</text>
-  </g>
-  <text x="28" y="282" class="sans dim" font-size="12">Nothing is written to your project until you approve the plan.</text>
-
-  <!-- result -->
-  <text x="28" y="320" class="mono ok">✔ Dev kit built</text>
-  <text x="28" y="348" class="mono file">  CLAUDE.md</text>
-  <text x="300" y="348" class="mono dim"># project guide, under 120 lines</text>
-  <text x="28" y="372" class="mono file">  .claude/rules/</text>
-  <text x="300" y="372" class="mono dim"># path-scoped rules</text>
-  <text x="28" y="396" class="mono file">  .claude/skills/</text>
-  <text x="300" y="396" class="mono dim"># the project's repeated jobs</text>
-  <text x="28" y="420" class="mono file">  .claude/settings.json</text>
-  <text x="300" y="420" class="mono dim"># permissions + hooks</text>
-  <text x="28" y="444" class="mono file">  .claude/urkit-plan.md</text>
-  <text x="300" y="444" class="mono dim"># the approved plan, for later updates</text>
-
-  <text x="852" y="480" text-anchor="end" class="sans dim" font-size="11">illustration</text>
+  <rect x="0.5" y="0.5" width="879" height="691" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <path d="M12.5 0.5h855a12 12 0 0 1 12 12v27.5h-879v-27.5a12 12 0 0 1 12-12z" fill="#161b22"/>
+  <line x1="0.5" y1="40" x2="879.5" y2="40" stroke="#30363d"/>
+  <circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+  <text x="440" y="25" text-anchor="middle" class="s d">Claude Code in expense-api</text>
+  <text x="28" y="78" class="m"><tspan class="d">&gt; </tspan><tspan class="b">/plugin install urkit</tspan><tspan class="c"> --marketplace BerradaAnas/urkit</tspan></text>
+  <text x="28" y="112" class="m"><tspan class="d">&gt; </tspan><tspan class="b">/urkit:setup</tspan><tspan class="c"> a small Node API for tracking expenses</tspan></text>
+  <rect x="28" y="138" width="110" height="32" rx="16" fill="#21262d" stroke="#30363d"/><text x="83.0" y="159" text-anchor="middle" class="s c w">1  Look</text>
+  <text x="151" y="159" text-anchor="middle" class="s d">→</text>
+  <rect x="164" y="138" width="134" height="32" rx="16" fill="#21262d" stroke="#30363d"/><text x="231.0" y="159" text-anchor="middle" class="s c w">2  Interview</text>
+  <text x="311" y="159" text-anchor="middle" class="s d">→</text>
+  <rect x="324" y="138" width="104" height="32" rx="16" fill="#21262d" stroke="#30363d"/><text x="376.0" y="159" text-anchor="middle" class="s c w">3  Plan</text>
+  <text x="441" y="159" text-anchor="middle" class="s d">→</text>
+  <rect x="454" y="138" width="130" height="32" rx="16" fill="#1f6feb" stroke="#58a6ff"/><text x="519.0" y="159" text-anchor="middle" class="s c w">You approve</text>
+  <text x="597" y="159" text-anchor="middle" class="s d">→</text>
+  <rect x="610" y="138" width="108" height="32" rx="16" fill="#21262d" stroke="#30363d"/><text x="664.0" y="159" text-anchor="middle" class="s c w">4  Build</text>
+  <text x="731" y="159" text-anchor="middle" class="s d">→</text>
+  <rect x="744" y="138" width="108" height="32" rx="16" fill="#21262d" stroke="#30363d"/><text x="798.0" y="159" text-anchor="middle" class="s c w">5  Check</text>
+  <rect x="28" y="194" width="824" height="222" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="48" y="224" class="m w"><tspan class="c">The plan, in plain words</tspan></text>
+  <text x="48" y="258" class="m"><tspan class="b">Claude will know</tspan></text>
+  <text x="250" y="258" class="m"><tspan class="c">your stack, commands and conventions</tspan></text>
+  <text x="48" y="285" class="m"><tspan class="g">Can do alone</tspan></text>
+  <text x="250" y="285" class="m"><tspan class="c">run the tests and the linter</tspan></text>
+  <text x="48" y="312" class="m"><tspan class="y">Must ask before</tspan></text>
+  <text x="250" y="312" class="m"><tspan class="c">git push</tspan></text>
+  <text x="48" y="339" class="m"><tspan class="y">Can't</tspan></text>
+  <text x="250" y="339" class="m"><tspan class="c">read or edit .env</tspan></text>
+  <text x="48" y="366" class="m"><tspan class="g">Automatic</tspan></text>
+  <text x="250" y="366" class="m"><tspan class="c">lint each file after an edit</tspan></text>
+  <line x1="48" y1="380" x2="832" y2="380" stroke="#30363d"/>
+  <text x="48" y="403" class="s"><tspan class="d">Nothing is written until you approve. Every file and script is shown in full.</tspan></text>
+  <text x="28" y="450" class="m"><tspan class="c">Approve, change something, or cancel?</tspan></text>
+  <text x="28" y="478" class="m"><tspan class="d">&gt; </tspan><tspan class="b">approve</tspan></text>
+  <text x="28" y="520" class="m w"><tspan class="g">✓ Your kit is ready</tspan></text>
+  <text x="48" y="548" class="m"><tspan class="c">CLAUDE.md</tspan></text>
+  <text x="290" y="548" class="m"><tspan class="d">project guide Claude reads every session</tspan></text>
+  <text x="48" y="573" class="m"><tspan class="c">.claude/rules/</tspan></text>
+  <text x="290" y="573" class="m"><tspan class="d">conventions for parts of your code</tspan></text>
+  <text x="48" y="598" class="m"><tspan class="c">.claude/skills/</tspan></text>
+  <text x="290" y="598" class="m"><tspan class="d">the jobs you repeat</tspan></text>
+  <text x="48" y="623" class="m"><tspan class="c">.claude/settings.json</tspan></text>
+  <text x="290" y="623" class="m"><tspan class="d">permissions and hooks</tspan></text>
+  <text x="28" y="664" class="s"><tspan class="d">Project changed? Run /urkit:setup again to update the kit.</tspan></text>
+  <text x="852" y="664" text-anchor="end" class="s d">Illustration</text>
 </svg>
